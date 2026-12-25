@@ -27,6 +27,8 @@ exec mkdir -p ~/Screenshots
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null || dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
 # Start PipeWire (also launches WirePlumber and pipewire-pulse via /etc/pipewire/pipewire.conf.d)
 exec pipewire
+exec swaync-client -t -sw
+#exec mako
 
 # ── Tokyo Night palette ──────────────────────────────────────────────────────
 set $bg          #1a1b26
@@ -39,6 +41,9 @@ set $blue        #7aa2f7
 set $cyan        #7dcfff
 set $magenta     #bb9af7
 set $red         #f7768e
+
+set $imgviewer swayimg
+for_window [app_id="swayimg"] floating enable
 
 # Window borders
 default_border pixel 1
@@ -114,7 +119,7 @@ bindsym $mod+Return exec $term
 bindsym $mod+f exec luciole
 bindsym $mod+y exec foot yazi
 bindsym $mod+n exec foot nvim
-bindsym $mod+e exec /usr/bin/lite-xl
+bindsym $mod+e exec geany
 bindsym $mod+v exec mpv --player-operation-mode=pseudo-gui
 bindsym $mod+m exec "env WGPU_BACKEND=gl,vulkan /home/jpl/.local/bin/omatunes"
 bindsym $mod+o exec euro-office-euro-office
@@ -129,7 +134,7 @@ for_window [app_id="launcher"] floating enable, resize set width 585 height 855,
 
 # ── Menus ────────────────────────────────────────────────────────────────────
 # App launcher: fsel on mod+d and mod+Space (same window as mod+p tester)
-bindsym $mod+Space exec $menu
+bindsym $mod+Space exec $menuss
 bindsym $mod+d exec $menu
 #bindsym $mod+w exec exec ~/.local/bin/nmrs-gui --toggle --app-id nmrs-popup --layout compact
 bindsym $mod+Escape exec wlogout -b 3 -c 16 -r 0 -T 480 -B 480 -L 764 -R 764
