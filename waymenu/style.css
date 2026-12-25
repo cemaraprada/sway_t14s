@@ -33,8 +33,8 @@
     color: @tn_fg;
     caret-color: @tn_blue;
     border: 1px solid @tn_cyan;
-    border-radius: 0px;
-    margin-bottom: 8px;
+    border-radius: 9px;
+    margin-bottom: 9px;
     box-shadow: none;
 }
 
@@ -97,7 +97,7 @@
 }
 
 #list row .vertical image {
-    padding-bottom: 1px;
+    padding-bottom: 0px;
 }
 
 #scroll scrollbar {
