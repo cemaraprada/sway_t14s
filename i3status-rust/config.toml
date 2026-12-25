@@ -73,6 +73,33 @@ cmd = "swaymsg exec -- foot --app-id=sysupdate /home/jpl/.local/bin/sys-update.s
 button = "right"
 update = true
 
+# ── wifi      ────────────────────────────────────────────────────────────────
+[[block]]
+block = "custom"
+command = "/home/jpl/.local/bin/nmrs-status.sh"
+json = true
+persistent = true
+format = "NET $text"
+[block.theme_overrides]
+idle_fg = "#c0caf5"
+warning_fg = "#e0af68"
+[block.icons_overrides]
+nmrs_wifi_0 = "\U000F092F"
+nmrs_wifi_1 = "\U000F091F"
+nmrs_wifi_2 = "\U000F0922"
+nmrs_wifi_3 = "\U000F0925"
+nmrs_wifi_4 = "\U000F0928"
+nmrs_wifi_off = "\U000F05AA"
+nmrs_ethernet = "\U000F0200"
+nmrs_vpn = "\U000F0582"
+nmrs_airplane = "\U000F001D"
+[[block.click]]
+button = "left"
+cmd = "swaymsg exec -- foot --app-id=launcher --title=launcher -e /home/jpl/.config/fsel/scripts/wifi.sh"
+[[block.click]]
+button = "right"
+cmd = "/home/jpl/.config/fsel/scripts/wifi.sh --toggle"
+
 # ── Wifi Signal ─────────────────────────────────────────────
 [[block]]
 block = "net"
