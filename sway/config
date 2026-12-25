@@ -140,12 +140,13 @@ bindsym $mod+c exec wldash
 #bindsym $mod+p exec $menu
 #for_window [app_id="launcher"] floating enable, resize set width 585 height 855, move position center, border 1
 
-bindsym $mod+p exec GSK_RENDERER=cairo waymenu launcher
+bindsym $mod+p exec fuzzel
 
 # ── Menus ────────────────────────────────────────────────────────────────────
 # App launcher: fsel on mod+d and mod+Space (same window as mod+p tester)
 bindsym $mod+d exec /home/jpl/.local/bin/clickbuffet
-bindsym $mod+Space exec GSK_RENDERER=cairo waymenu launcher
+bindsym $mod+Space exec $menu
+for_window [app_id="launcher"] floating enable, resize set width 585 height 855, move position center, border 1
 #bindsym $mod+w exec exec ~/.local/bin/nmrs-gui --toggle --app-id nmrs-popup --layout compact
 bindsym $mod+Escape exec wlogout -b 3 -c 16 -r 0 -T 480 -B 480 -L 764 -R 764
 
