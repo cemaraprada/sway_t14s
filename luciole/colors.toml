@@ -1,0 +1,6 @@
+[colors]
+surface = "#1a1b26"
+surface_container = "#16161e"
+on_surface = "#c0caf5"
+primary = "#7aa2f7"
+on_primary = "#15161e"

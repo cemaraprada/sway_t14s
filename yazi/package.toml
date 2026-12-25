@@ -1,0 +1,12 @@
+[plugin]
+deps = []
+
+[[flavor.deps]]
+use = "BennyOe/tokyo-night"
+rev = "8e6296f"
+hash = "d9da921c3bd37ba32ee27a8a7a40461f"
+
+[[flavor.deps]]
+use = "ojas-bhagavath/tokyonight:tokyonight-night"
+rev = "a375da8"
+hash = "b7b0ec6f115e7a3db2894c781e37b3d"

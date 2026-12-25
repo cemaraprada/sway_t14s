@@ -1,0 +1,40 @@
+[appearance]
+theme = "Tokyo Night"
+light_theme = "nmrs Light"
+dark_theme = "nmrs Dark"
+font_size = 14.0
+radius = 8.0
+opacity = 1.0
+density = "compact"
+
+[layout]
+mode = "compact"
+pages = [
+    "wifi",
+    "ethernet",
+    "bluetooth",
+    "network",
+    "appearance",
+]
+width = 400.0
+height = 560.0
+
+[wifi]
+signal = "icon"
+show_band = true
+show_bssid = false
+show_security = true
+min_strength = 0
+sort = "signal"
+scan_on_open = true
+
+[devices]
+show_virtual = false
+
+[behavior]
+close_on_connect = false
+close_on_escape = true
+confirm_forget = true
+tray_click = "menu"
+tray_icon = "logo"
+secret_agent = true

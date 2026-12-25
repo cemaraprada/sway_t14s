@@ -1,0 +1,224 @@
+icons_format = "{icon}"
+
+[theme]
+theme = "plain"
+
+[theme.overrides]
+idle_bg = "#1a1b26"
+idle_fg = "#c0caf5"
+info_bg = "#1a1b26"
+info_fg = "#7aa2f7"
+good_bg = "#1a1b26"
+good_fg = "#9ece6a"
+warning_bg = "#1a1b26"
+warning_fg = "#e0af68"
+critical_bg = "#1a1b26"
+critical_fg = "#f7768e"
+separator = " | "
+separator_bg = "#1a1b26"
+separator_fg = "#414868"
+start_separator = ""
+end_separator = ""
+alternating_tint_bg = "none"
+alternating_tint_fg = "none"
+
+[icons]
+icons = "material-nf"
+
+# ── Focused Window ───────────────────────────────────────────────────────────────────
+[[block]]
+block = "focused_window"
+[block.format]
+full = " $title.str(max_w:30) |"
+short = " $title.str(max_w:15) |"
+
+# ── Uptime ───────────────────────────────────────────────────────────────────
+[[block]]
+block = "uptime"
+interval = 300
+
+# ── System updates (click opens foot updater) ───────────────────────────────
+[[block]]
+block = "custom"
+json = true
+interval = 1800
+format = "SYS $text"
+signal = 4
+command = '''
+lock="${XDG_RUNTIME_DIR:-/tmp}/sysupdate.$(id -u).lock"
+exec 9>"$lock"
+if ! flock -n 9; then
+    printf '{"icon":"update","state":"Info","text":"…"}\n'
+    exit 0
+fi
+if ! command -v xbps-install >/dev/null 2>&1; then
+    printf '{"icon":"update","state":"Warning","text":"?"}\n'
+    exit 0
+fi
+out=$(xbps-install -Mun 2>/dev/null) || {
+    printf '{"icon":"update","state":"Warning","text":"?"}\n'
+    exit 0
+}
+count=$(printf '%s\n' "$out" | awk '/^(ERROR|WARNING)/ {next} NF>=2 {n++} END {print n+0}')
+if [ "$count" -eq 0 ]; then
+    printf '{"icon":"update","state":"Idle","text":"+0"}\n'
+else
+    printf '{"icon":"update","state":"Warning","text":"+%s"}\n' "$count"
+fi
+'''
+[[block.click]]
+button = "left"
+cmd = "swaymsg exec -- foot --app-id=sysupdate /home/jpl/.local/bin/sys-update.sh"
+[[block.click]]
+button = "right"
+update = true
+
+# ── Wifi Signal ─────────────────────────────────────────────
+[[block]]
+block = "net"
+format = "SIG $signal_strength"
+
+# ── bluetooth ────────────────────────────────────────────────────────────────
+[[block]]
+block = "custom"
+command = "/home/jpl/.config/fsel/scripts/bluetooth.sh --status"
+interval = 5
+format = "$text.pango-str()"
+[[block.click]]
+button = "left"
+cmd = "swaymsg exec -- foot --app-id=launcher --title=launcher -e /home/jpl/.config/fsel/scripts/bluetooth.sh"
+[[block.click]]
+button = "right"
+cmd = "/home/jpl/.config/fsel/scripts/bluetooth.sh --toggle"
+
+# ── Volume ───────────────────────────────────────────────────────────────────
+[[block]]
+block = "sound"
+driver = "pulseaudio"
+format = "VOL $volume.eng(w:2)"
+step_width = 5
+[[block.click]]
+button = "left"
+cmd = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+
+[[block]]
+block = "sound"
+driver = "pulseaudio"
+device_kind = "source"
+format = "MIC $volume"
+[block.active_port_mappings]
+"analog-input-rear-mic" = "" # Mapping to an empty string makes `$active_port` absent
+"analog-input-front-mic" = "ERR!"
+
+# ── Backlight ────────────────────────────────────────────────────────────────
+[[block]]
+block = "backlight"
+format = "LCD $brightness"
+
+# ── Battery ──────────────────────────────────────────────────────────────────
+[[block]]
+block = "battery"
+interval = 10
+format = "BAT $percentage"
+charging_format = "BAT $percentage CHG"
+full_format = "BAT $percentage FULL"
+not_charging_format = "BAT $percentage HOLD"
+good = 101
+info = 100
+warning = 20
+critical = 10
+full_threshold = 95
+
+[block.theme_overrides]
+good_fg = "#c0caf5"
+idle_fg = "#c0caf5"
+info_fg = "#c0caf5"
+warning_fg = "#e0af68"
+critical_fg = "#f7768e"
+
+[block.icons_overrides]
+bat = ["  ", "  ", "  ", "  ", "  ", "  ", "  ", "  ", "  ", "  ", "  "]
+bat_charging = "  "
+bat_full = "  "
+bat_not_charging = "  "
+
+# ── Disk ─────────────────────────────────────────────────────────────────────
+[[block]]
+block = "disk_space"
+path = "/"
+interval = 30
+format = "NVE $available.eng(w:2,p:G)"
+
+# ── CPU ──────────────────────────────────────────────────────────────────────
+[[block]]
+block = "cpu"
+interval = 5
+format = "CPU $utilization.eng(w:1)"
+info_cpu = 5.0
+warning_cpu = 60.0
+critical_cpu = 90.0
+
+# ── Temperature ──────────────────────────────────────────────────────────────
+[[block]]
+block = "temperature"
+chip = "coretemp-*"
+inputs = ["Core 0", "Core 1", "Core 2", "Core 3"]
+format = "TMP $average"
+interval = 5
+warning = 70.0
+
+# ── Memory ───────────────────────────────────────────────────────────────────
+[[block]]
+block = "memory"
+interval = 5
+format = "RAM $mem_used.eng(w:4,p:Gi,force_prefix)"
+warning_mem = 15.0
+critical_mem = 30.0
+warning_swap = 101.0
+critical_swap = 102.0
+
+# ── ip4    ───────────────────────────────────────────────────────────────────
+[[block]]
+block = "net"
+format = "LOC $ip"
+
+# ── Clock (click toggles waycal) ─────────────────────────────────────────────
+[[block]]
+block = "time"
+interval = 5
+format = "$timestamp.datetime(f:'%a, %b %d, %Y - %I:%M %p')"
+[[block.click]]
+button = "left"
+cmd = "pkill -x waycal || /home/jpl/.local/bin/waycal"
+
+# ── Launcher button ──────────────────────────────────────────────────────────
+[[block]]
+block = "custom"
+command = "echo"
+interval = "once"
+format = " <span size='x-large'>\U000F003B</span> "
+merge_with_next = true
+[block.theme_overrides]
+idle_bg = "#414868"
+idle_fg = "#c0caf5"
+[[block.click]]
+button = "left"
+#cmd = "swaymsg exec -- /home/jpl/.local/bin/clickbuffet"
+cmd = "swaymsg exec -- foot --app-id=launcher --title=launcher -e /home/jpl/.local/bin/fsel -d"
+
+# ── Power button ─────────────────────────────────────────────────────────────
+[[block]]
+block = "custom"
+command = "echo"
+interval = "once"
+format = " <span size='x-large'>\u23fb</span> "
+[block.theme_overrides]
+idle_bg = "#7aa2f7"
+idle_fg = "#1a1b26"
+[[block.click]]
+button = "left"
+#cmd = "swaymsg exec -- /home/jpl/.config/fuzzel/scripts/powermenu_fuzzel.sh"
+cmd = "exec wlogout -b 3 -c 16 -r 0 -T 480 -B 480 -L 764 -R 764"
+
+
+

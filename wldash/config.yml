@@ -1,0 +1,43 @@
+font_paths:
+  sans: /home/jpl/.local/share/fonts/JetBrainsMonoNerdFont/JetBrainsMonoNerdFont-Regular.ttf
+  monospace: /home/jpl/.local/share/fonts/JetBrainsMonoNerdFont/JetBrainsMonoNerdFontMono-Regular.ttf
+widget: !vertical_layout
+- !horizontal_layout
+  - !margin
+    margins:
+    - 9
+    - 9
+    - 9
+    - 9
+    widget: !clock
+      font: null
+      font_size: 90.0
+  - !margin
+    margins:
+    - 0
+    - 18
+    - 0
+    - 0
+    widget: !date
+      font: null
+      font_size: 24.0
+- !horizontal_line 1
+- !horizontal_layout
+  - !margin
+    margins:
+    - 18
+    - 18
+    - 18
+    - 18
+    widget: !calendar
+      font_primary: null
+      font_secondary: null
+      font_size: 24.0
+      sections_x: 3
+      sections_y: 1
+mode: !layer_surface
+- 80   # 1024
+- 1
+background: 437987058
+server: null
+

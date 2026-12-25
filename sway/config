@@ -1,0 +1,193 @@
+# Sway configuration — Tokyo Night / JetBrainsMono NF
+# Void Linux on ThinkPad T14s
+
+xwayland disable
+
+# ── Bar ──────────────────────────────────────────────────────────────────────
+bar {
+    position top
+    height 26
+    font pango:JetBrainsMono Nerd Font Mono 9
+    status_command /usr/bin/i3status-rs /home/jpl/.config/i3status-rust/config.toml
+
+    colors {
+        background #1a1b26
+        statusline #c0caf5
+
+        # class             border  bg      text
+        focused_workspace   #7aa2f7 #7aa2f7 #1a1b26
+        active_workspace    #24283b #24283b #c0caf5
+        inactive_workspace  #1a1b26 #1a1b26 #565f89
+        urgent_workspace    #f7768e #f7768e #1a1b26
+    }
+}
+
+# ── Environment / autostart ──────────────────────────────────────────────────
+exec mkdir -p ~/Screenshots
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null || dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+# Start PipeWire (also launches WirePlumber and pipewire-pulse via /etc/pipewire/pipewire.conf.d)
+exec pipewire
+
+# ── Tokyo Night palette ──────────────────────────────────────────────────────
+set $bg          #1a1b26
+set $bg_dark     #16161e
+set $bg_hl       #292e42
+set $fg          #c0caf5
+set $fg_dark     #a9b1d6
+set $comment     #565f89
+set $blue        #7aa2f7
+set $cyan        #7dcfff
+set $magenta     #bb9af7
+set $red         #f7768e
+
+# Window borders
+default_border pixel 1
+default_floating_border pixel 1
+smart_borders on
+smart_gaps on
+gaps inner 4
+gaps outer 4
+
+client.focused           $blue     $blue     $bg_dark  $cyan     $blue
+client.focused_inactive  $bg_hl    $bg       $fg_dark  $bg_hl    $bg_hl
+client.unfocused         $bg_dark  $bg_dark  $comment  $bg_dark  $bg_dark
+client.urgent            $red      $red      $bg_dark  $red      $red
+client.placeholder       $bg_dark  $bg_dark  $fg       $bg_dark  $bg_dark
+client.background        $bg
+
+# Floating image viewer / updater / nmrs-gui popup
+for_window [app_id="swayimg"] floating enable
+for_window [app_id="sysupdate"] floating enable, resize set width 900 px height 600 px, move position center
+for_window [app_id="nmrs-popup"] floating enable, resize set width 400 px height 560 px, move position 1516 px 1 px
+
+# ── Input ────────────────────────────────────────────────────────────────────
+input "type:keyboard" {
+    repeat_delay 200
+    repeat_rate 35
+}
+
+input "type:pointer" {
+    accel_profile "flat"
+    pointer_accel 0.2
+}
+
+input "type:touchpad" {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+    pointer_accel 0.3
+}
+
+# ── Output ───────────────────────────────────────────────────────────────────
+output * bg /home/jpl/Pictures/Wallpapers/void02.png fill
+
+workspace 1 output eDP-1
+workspace 2 output eDP-1
+workspace 3 output eDP-1
+workspace 4 output eDP-1
+workspace 5 output eDP-1
+workspace 6 output eDP-1
+workspace 7 output eDP-1
+workspace 8 output eDP-1
+workspace 9 output eDP-1
+
+# ── Swaylock-effects ─────────────────────────────────────────────────────────
+# Options live in ~/.config/swaylock/config (loaded automatically by swaylock)
+
+# ── Applications ─────────────────────────────────────────────────────────────
+set $mod Mod4
+floating_modifier $mod normal
+set $term foot
+
+# ── Fsel Menu    ─────────────────────────────────────────────────────────────
+# fsel — TUI launcher/fuzzy finder inside foot (585x855 via launcher rule)
+# -d detaches launched GUI apps so they stay open after foot exits.
+set $fsel foot --app-id=launcher --title=launcher -e
+set $menu $fsel /home/jpl/.local/bin/fsel -d
+
+bindsym $mod+w exec $fsel /home/jpl/.config/fsel/scripts/wifi.sh
+bindsym $mod+b exec $fsel /home/jpl/.config/fsel/scripts/bluetooth.sh
+
+# ── Keybinds    ─────────────────────────────────────────────────────────────
+bindsym $mod+Return exec $term
+bindsym $mod+f exec luciole
+bindsym $mod+y exec foot yazi
+bindsym $mod+n exec foot nvim
+bindsym $mod+e exec /usr/bin/lite-xl
+bindsym $mod+v exec mpv --player-operation-mode=pseudo-gui
+bindsym $mod+m exec "env WGPU_BACKEND=gl,vulkan /home/jpl/.local/bin/omatunes"
+bindsym $mod+o exec euro-office-euro-office
+bindsym $mod+g exec google-chrome-stable --ozone-platform=wayland --enable-features=VaapiVideoDecodeLinuxGL,UseOzonePlatform --use-gl=angle --use-angle=gl
+bindsym $mod+t exec ~/.local/bin/Telegram
+bindsym $mod+u exec google-chrome-stable --app=https://web.whatsapp.com --ozone-platform=wayland
+bindsym $mod+c exec wldash
+
+# ── Tester ───────────────────────────────────────────────────────────────────
+bindsym $mod+p exec $menu
+for_window [app_id="launcher"] floating enable, resize set width 585 height 855, move position center, border 1
+
+# ── Menus ────────────────────────────────────────────────────────────────────
+# App launcher: fsel on mod+d and mod+Space (same window as mod+p tester)
+bindsym $mod+Space exec $menu
+bindsym $mod+d exec $menu
+#bindsym $mod+w exec exec ~/.local/bin/nmrs-gui --toggle --app-id nmrs-popup --layout compact
+bindsym $mod+Escape exec wlogout -b 3 -c 16 -r 0 -T 480 -B 480 -L 764 -R 764
+
+# ── Window / layout control ─────────────────────────────────────────────────
+bindsym $mod+x layout toggle tabbed stacking split
+bindsym $mod+j layout toggle split
+bindsym $mod+s fullscreen
+bindsym $mod+q kill
+bindsym $mod+Shift+c reload
+
+# ── Session / screenshots ────────────────────────────────────────────────────
+bindsym $mod+l exec swaylock
+bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway?' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym $mod+Print exec grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png
+bindsym $mod+Shift+Print exec grim ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png
+
+# ── Focus / move ─────────────────────────────────────────────────────────────
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Right move right
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Down move down
+
+# ── Workspaces ───────────────────────────────────────────────────────────────
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+bindsym $mod+Shift+s move container to workspace magic
+
+bindsym --whole-window $mod+button4 workspace prev
+bindsym --whole-window $mod+button5 workspace next
+
+# ── Media / hardware keys ────────────────────────────────────────────────────
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-

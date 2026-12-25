@@ -1,0 +1,14 @@
+font=JetBrainsMono Nerd Font Mono Regular 10
+background-color=#1a1b26
+text-color=#c0caf5
+border-color=#7aa2f7
+border-size=2
+border-radius=0
+padding=10
+margin=10
+default-timeout=5000
+max-visible=5
+
+[urgency=high]
+border-color=#f7768e
+default-timeout=3

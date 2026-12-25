@@ -1,0 +1,9 @@
+schema_version = 1
+
+[browser]
+always_show_full_path = true
+always_show_tab_bar = false
+list_icon_size = 16
+show_hidden = true
+show_preview = false
+single_click_location_edit = true

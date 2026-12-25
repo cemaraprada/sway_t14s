@@ -1,0 +1,5 @@
+# fsel configuration
+# Launcher runs inside foot, so terminal apps should open in a foot window.
+terminal_launcher = "foot -e"
+# Detach GUI apps from the launcher terminal so they stay open after foot exits.
+detach = true

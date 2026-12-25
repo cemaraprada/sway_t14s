@@ -1,0 +1,47 @@
+music_dir = "~/Music"
+volume = 0.800000011920929
+language = "auto"
+seek_step = 5
+volume_step = 0.05000000074505806
+font_scale = 1.0
+theme_source = "System"
+theme_preset = "Nord"
+show_achievements_in_ui = true
+show_toasts = true
+visualizer_mode = 0
+visualizer_sensitivity = 1.0
+ghost_trail_length = 8
+ghost_decay = 0.44999998807907104
+color_shift_speed = 1.0
+spectrograph_bar_count = 64
+visualizer_bg_mode = 0
+visualizer_bg_color = "#0f0f1a"
+aurora_preset = 0
+depth_warp_speed = 1.0
+kaleidoscope_axes = 8
+font_family = "JetBrainsMono Nerd Font Mono"
+font_fallback = []
+
+[playback_defaults.album]
+shuffle = false
+repeat = false
+
+[playback_defaults.artist]
+shuffle = true
+repeat = false
+
+[playback_defaults.genre]
+shuffle = true
+repeat = false
+
+[playback_defaults.user_playlist]
+shuffle = false
+repeat = false
+
+[playback_defaults.smart_playlist]
+shuffle = false
+repeat = false
+
+[auto_scan]
+mode = "manual"
+interval_minutes = 15

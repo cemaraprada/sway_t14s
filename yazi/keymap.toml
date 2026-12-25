@@ -1,0 +1,18 @@
+[[mgr.prepend_keymap]]
+on  = "<C-h>"
+run = "hidden toggle"
+
+[[mgr.prepend_keymap]]
+on  = [ "g", "m" ]
+run = "cd /run/media/$USER"
+desc = "Go to mounted drives"
+
+[[mgr.prepend_keymap]]
+on   = [ "R", "e" ]
+run  = "shell 'trash-empty' --block --confirm"
+desc = "Empty trash"
+
+[[mgr.prepend_keymap]]
+on   = [ "R", "r" ]
+run  = 'shell "trash-restore" --block'
+desc = "Restore files from trash"
