@@ -27,8 +27,8 @@ exec mkdir -p ~/Screenshots
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE 2>/dev/null || dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
 # Start PipeWire (also launches WirePlumber and pipewire-pulse via /etc/pipewire/pipewire.conf.d)
 exec pipewire
-exec swaync-client -t -sw
-#exec mako
+#exec swaync-client -t -sw
+exec mako
 
 # ── Tokyo Night palette ──────────────────────────────────────────────────────
 set $bg          #1a1b26
