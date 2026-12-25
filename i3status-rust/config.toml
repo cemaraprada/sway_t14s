@@ -95,7 +95,7 @@ nmrs_vpn = "\U000F0582"
 nmrs_airplane = "\U000F001D"
 [[block.click]]
 button = "left"
-cmd = "swaymsg exec -- foot --app-id=launcher --title=launcher -e /home/jpl/.config/fsel/scripts/wifi.sh"
+cmd = "swaymsg exec -- foot --app-id=wifi --title=wifi -e /home/jpl/.config/fsel/scripts/wifi.sh"
 [[block.click]]
 button = "right"
 cmd = "/home/jpl/.config/fsel/scripts/wifi.sh --toggle"
@@ -113,7 +113,7 @@ interval = 5
 format = "$text.pango-str()"
 [[block.click]]
 button = "left"
-cmd = "swaymsg exec -- foot --app-id=launcher --title=launcher -e /home/jpl/.config/fsel/scripts/bluetooth.sh"
+cmd = "swaymsg exec -- foot --app-id=bluetooth --title=bluetooth -e /home/jpl/.config/fsel/scripts/bluetooth.sh"
 [[block.click]]
 button = "right"
 cmd = "/home/jpl/.config/fsel/scripts/bluetooth.sh --toggle"
@@ -219,36 +219,36 @@ button = "left"
 cmd = "pkill -x waycal || /home/jpl/.local/bin/waycal"
 
 # ── swaync     ─────────────────────────────────────────────
-[[block]]
-block = "custom"
-command = '''
-swaync-client -swb | while IFS= read -r line; do
-  count=$(printf '%s' "$line" | sed -n 's/.*"text":"\([^"]*\)".*/\1/p')
-  class=$(printf '%s' "$line" | sed -n 's/.*"class":"\([^"]*\)".*/\1/p')
-  case "$class" in
-    *dnd-notification*)
-      printf '{"state":"Warning","text":"󰂛 %s"}\n' "${count:-0}"
-      ;;
-    *dnd-none*)
-      printf '{"state":"Idle","text":"󰂛"}\n'
-      ;;
-    *notification*)
-      printf '{"state":"Info","text":"󰂚 %s"}\n' "${count:-0}"
-      ;;
-    *)
-      printf '{"state":"Idle","text":"󰂚"}\n'
-      ;;
-  esac
-done
-'''
-json = true
-persistent = true
-[[block.click]]
-button = "left"
-cmd = "swaync-client -t -sw"
-[[block.click]]
-button = "right"
-cmd = "swaync-client -d -sw"
+#[[block]]
+#block = "custom"
+#command = '''
+#swaync-client -swb | while IFS= read -r line; do
+#  count=$(printf '%s' "$line" | sed -n 's/.*"text":"\([^"]*\)".*/\1/p')
+#  class=$(printf '%s' "$line" | sed -n 's/.*"class":"\([^"]*\)".*/\1/p')
+#  case "$class" in
+#    *dnd-notification*)
+#      printf '{"state":"Warning","text":"󰂛 %s"}\n' "${count:-0}"
+#      ;;
+#    *dnd-none*)
+#      printf '{"state":"Idle","text":"󰂛"}\n'
+#      ;;
+#    *notification*)
+#      printf '{"state":"Info","text":"󰂚 %s"}\n' "${count:-0}"
+#      ;;
+#    *)
+#      printf '{"state":"Idle","text":"󰂚"}\n'
+#      ;;
+#  esac
+#done
+#'''
+#json = true
+#persistent = true
+#[[block.click]]
+#button = "left"
+#cmd = "swaync-client -t -sw"
+#[[block.click]]
+#button = "right"
+#cmd = "swaync-client -d -sw"
 
 # ── Launcher button ──────────────────────────────────────────────────────────
 [[block]]
