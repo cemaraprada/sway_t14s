@@ -109,10 +109,18 @@ set $term foot
 # fsel — TUI launcher/fuzzy finder inside foot (585x855 via launcher rule)
 # -d detaches launched GUI apps so they stay open after foot exits.
 set $fsel foot --app-id=launcher --title=launcher -e
+set $fsel foot --app-id=wifi --title=wifi -e
+set $fsel foot --app-id=bluetooth --title=bluetooth -e
 set $menu $fsel /home/jpl/.local/bin/fsel -d
 
 bindsym $mod+w exec $fsel /home/jpl/.config/fsel/scripts/wifi.sh
+for_window [app_id="wifi"] floating enable, resize set width 585 height 855, move position center, border 1
+
 bindsym $mod+b exec $fsel /home/jpl/.config/fsel/scripts/bluetooth.sh
+for_window [app_id="bluetooth"] floating enable, resize set width 585 height 855, move position center, border 1
+
+#bindsym $mod+w exec $fsel /home/jpl/.config/fsel/scripts/wifi.sh
+#bindsym $mod+b exec $fsel /home/jpl/.config/fsel/scripts/bluetooth.sh
 
 # ── Keybinds    ─────────────────────────────────────────────────────────────
 bindsym $mod+Return exec $term
@@ -129,13 +137,15 @@ bindsym $mod+u exec google-chrome-stable --app=https://web.whatsapp.com --ozone-
 bindsym $mod+c exec wldash
 
 # ── Tester ───────────────────────────────────────────────────────────────────
-bindsym $mod+p exec $menu
-for_window [app_id="launcher"] floating enable, resize set width 585 height 855, move position center, border 1
+#bindsym $mod+p exec $menu
+#for_window [app_id="launcher"] floating enable, resize set width 585 height 855, move position center, border 1
+
+bindsym $mod+p exec GSK_RENDERER=cairo waymenu launcher
 
 # ── Menus ────────────────────────────────────────────────────────────────────
 # App launcher: fsel on mod+d and mod+Space (same window as mod+p tester)
-bindsym $mod+Space exec $menuss
-bindsym $mod+d exec $menu
+bindsym $mod+d exec /home/jpl/.local/bin/clickbuffet
+bindsym $mod+Space exec GSK_RENDERER=cairo waymenu launcher
 #bindsym $mod+w exec exec ~/.local/bin/nmrs-gui --toggle --app-id nmrs-popup --layout compact
 bindsym $mod+Escape exec wlogout -b 3 -c 16 -r 0 -T 480 -B 480 -L 764 -R 764
 
