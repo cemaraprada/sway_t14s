@@ -1,6 +1,6 @@
 {
-    "width": 369,  // window width
-    "height": 639, // window height
+    "width": 558,  // window width
+    "height": 459, // window height
 
     // Display menu in vertical or horizontal orientation
     "orientation": "vertical",
@@ -10,7 +10,7 @@
 
     // Maximum number of recent apps to list at the beginning of the launcher
     // (0 disables recent app history)
-    "history_size": 9
+    "history_size": 5
 
     /* "keys": {
         "close": ["Escape"],
