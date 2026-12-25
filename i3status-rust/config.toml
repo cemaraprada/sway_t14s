@@ -218,6 +218,38 @@ format = "$timestamp.datetime(f:'%a, %b %d, %Y - %I:%M %p')"
 button = "left"
 cmd = "pkill -x waycal || /home/jpl/.local/bin/waycal"
 
+# ── swaync     ─────────────────────────────────────────────
+[[block]]
+block = "custom"
+command = '''
+swaync-client -swb | while IFS= read -r line; do
+  count=$(printf '%s' "$line" | sed -n 's/.*"text":"\([^"]*\)".*/\1/p')
+  class=$(printf '%s' "$line" | sed -n 's/.*"class":"\([^"]*\)".*/\1/p')
+  case "$class" in
+    *dnd-notification*)
+      printf '{"state":"Warning","text":"󰂛 %s"}\n' "${count:-0}"
+      ;;
+    *dnd-none*)
+      printf '{"state":"Idle","text":"󰂛"}\n'
+      ;;
+    *notification*)
+      printf '{"state":"Info","text":"󰂚 %s"}\n' "${count:-0}"
+      ;;
+    *)
+      printf '{"state":"Idle","text":"󰂚"}\n'
+      ;;
+  esac
+done
+'''
+json = true
+persistent = true
+[[block.click]]
+button = "left"
+cmd = "swaync-client -t -sw"
+[[block.click]]
+button = "right"
+cmd = "swaync-client -d -sw"
+
 # ── Launcher button ──────────────────────────────────────────────────────────
 [[block]]
 block = "custom"
