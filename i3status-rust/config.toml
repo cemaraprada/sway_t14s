@@ -263,8 +263,8 @@ idle_fg = "#c0caf5"
 [[block.click]]
 button = "left"
 #cmd = "swaymsg exec -- /home/jpl/.local/bin/clickbuffet"
-#cmd = "swaymsg exec -- foot --app-id=launcher --title=launcher -e /home/jpl/.local/bin/fsel -d"
-cmd = "swaymsg exec GSK_RENDERER=cairo waymenu launcher"
+cmd = "swaymsg exec -- foot --app-id=launcher --title=launcher -e /home/jpl/.local/bin/fsel -d"
+#cmd = "swaymsg exec GSK_RENDERER=cairo waymenu launcher"
 
 # ── Power button ─────────────────────────────────────────────────────────────
 [[block]]
